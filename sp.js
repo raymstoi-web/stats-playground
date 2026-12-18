@@ -1,7 +1,7 @@
 /* Stats playground visuals. Each function draws one card into the element with id "w". */
 (function(){
 const css=t=>{const s=document.createElement('style');s.textContent=t;document.head.appendChild(s)};
-const SP={version:'1.2.0'};
+const SP={version:'1.3.0'};
 SP.beam=function(C){css("#w{background:var(--surface-2);border:0.5px solid var(--border);border-radius:16px;padding:20px 24px}\n#w .r{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between}\n#w .n span{font-size:13px;color:var(--text-secondary)}#w .n b{display:block;font-size:28px;font-weight:500;color:var(--text-primary)}\n#w svg{display:block;width:100%;height:auto;user-select:none}#w [data-i]{cursor:grab;touch-action:none;outline:none}\n#w [data-i]:focus-visible{stroke:var(--text-primary);stroke-width:2}\n#w .fb{background:var(--bg-accent);color:var(--text-accent);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px}#w textarea{display:block;width:100%;min-height:76px;box-sizing:border-box;border-radius:12px;padding:10px 14px;font:inherit;font-size:16px;background:transparent;color:var(--text-primary);border:0.5px solid var(--border-strong)}#w .sd{width:100%;height:44px;border-radius:22px;font-weight:500;background:var(--text-primary);color:var(--surface-2);border:0;margin-top:10px}\n#w .st{display:block;font-size:13px;font-weight:500;color:var(--text-secondary)}#w .do{margin:14px 0 0;color:var(--text-secondary)}#w .do.go{color:var(--text-primary);font-weight:500}#w .do.go .st{color:var(--text-accent)}\n@media (prefers-reduced-motion:no-preference){#w .cue{animation:nd 1.1s ease-in-out infinite}}@keyframes nd{50%{transform:translateX(9px)}}\n#w .on{background:var(--text-accent);border-color:var(--text-accent);color:var(--surface-2);font-weight:500}#w .on::before{content:\"\\2713\\00a0\"}#w .pk button:not(.on){color:var(--text-secondary)}#w .e{font-size:13px;color:var(--text-danger);min-height:20px;margin:6px 0}\n");
 const MEAN='#D85A30',MED='#378ADD',GR='#878787',w=document.getElementById('w'),X=v=>24+(v-C.lo)/(C.hi-C.lo)*(W-48);
 let W=640,Y=118,BH=176;
@@ -32,7 +32,7 @@ function draw(){
   if(has('median'))g+=T(Math.max(80,Math.min(W-80,X(s.med))),Math.max(y0+HN+68,top-8),'Median: '+(s.n-1)/2+' on each side',MED);
   g+='<path d="M'+px.toFixed(1)+' '+(y+20)+' l-15 24 h30 z" fill="'+MEAN+'"/>';
   const l=Math.max(8,X(s.m-s.sd)),r=Math.min(W-8,X(s.m+s.sd));g+='<rect x="'+l.toFixed(1)+'" y="'+(y+50)+'" width="'+(r-l).toFixed(1)+'" height="6" rx="3" fill="'+MEAN+'" fill-opacity="0.5"/>';
-  g+=T(Math.max(130,Math.min(W-130,px)),y+72,'Mean, and one standard deviation each way',MEAN);
+  const sv=f(s.sd),lo2=l<44,hi2=r>W-44;g+=T(lo2?l:l-6,lo2?y+68:y+57,'\u2212'+sv,MEAN,lo2?'start':'end',12)+T(hi2?r:r+6,hi2?y+68:y+57,'+'+sv,MEAN,hi2?'end':'start',12);g+=T(Math.max(70,Math.min(W-70,X(s.m))),y+72,'standard deviation',MEAN,null,11);
   if(Math.abs(d)>(C.hi-C.lo)/4000){again=true}else P[b]=s.m;y0=y+84});
  svg.setAttribute('viewBox','0 0 '+W+' '+y0);
  svg.innerHTML=g;if(ok())w.querySelector('.ex').hidden=false;if(fk){const e=svg.querySelector('[data-i="'+fk+'"]');if(e)e.focus({preventScroll:true})}
@@ -91,7 +91,7 @@ function draw(){const svg=w.querySelector('svg'),W=Math.max(260,Math.min(640,svg
   g+='<text x="14" y="'+(y+16)+'" font-size="15" font-weight="500" style="fill:var(--text-primary)">'+esc(b.name+': mean '+f(m)+', standard deviation '+f(sd)+(p.median?', median '+f(s[(n-1)/2]):''))+'</text>';
   s.forEach((v,i)=>{const x=X(v),t=Y-1-a[i]*25,c=p.median&&i===(n-1)/2?B:G;g+=p.shape==='kid'?'<g fill="'+c+'"><circle cx="'+x+'" cy="'+(t-18)+'" r="5.5"/><rect x="'+(x-7)+'" y="'+(t-12)+'" width="14" height="12" rx="5"/></g>':'<rect x="'+(x-9.5)+'" y="'+(t-20)+'" width="19" height="20" rx="4" fill="'+c+'"/>'});
   g+='<rect x="8" y="'+Y+'" width="'+(W-16)+'" height="18" rx="5" style="fill:var(--text-secondary)"/>';for(let t=p.lo;t<=p.hi;t+=sp)g+='<text x="'+X(t).toFixed(1)+'" y="'+(Y+13)+'" text-anchor="middle" font-size="11" style="fill:var(--surface-2)">'+t+'</text>';
-  const L=Math.max(8,X(m-sd)),R=Math.min(W-8,X(m+sd));g+='<path d="M'+X(m).toFixed(1)+' '+(Y+20)+' l-12 19 h24 z" fill="'+O+'"/><rect x="'+L.toFixed(1)+'" y="'+(Y+44)+'" width="'+(R-L).toFixed(1)+'" height="6" rx="3" fill="'+O+'" fill-opacity="0.5"/>';y=Y+62})}
+  const L=Math.max(8,X(m-sd)),R=Math.min(W-8,X(m+sd));g+='<path d="M'+X(m).toFixed(1)+' '+(Y+20)+' l-12 19 h24 z" fill="'+O+'"/><rect x="'+L.toFixed(1)+'" y="'+(Y+44)+'" width="'+(R-L).toFixed(1)+'" height="6" rx="3" fill="'+O+'" fill-opacity="0.5"/>';const lo2=L<44,hi2=R>W-44;g+=T(lo2?L:L-6,lo2?Y+62:Y+51,'\u2212'+f(sd),O,lo2?'start':'end')+T(hi2?R:R+6,hi2?Y+62:Y+51,'+'+f(sd),O,hi2?'end':'start')+'<text x="'+Math.max(70,Math.min(W-70,X(m))).toFixed(1)+'" y="'+(Y+64)+'" text-anchor="middle" font-size="11" style="fill:'+O+'">standard deviation</text>';y=Y+74})}
  else{const c=p.counts,k=c.length,bw=(W-48)/k,u=Math.min(14,110/Math.max(...c));y=160;c.forEach((q,i)=>{if(q)g+='<rect x="'+(24+i*bw+0.75).toFixed(1)+'" y="'+(134-q*u).toFixed(1)+'" width="'+(bw-1.5).toFixed(1)+'" height="'+(q*u).toFixed(1)+'" rx="3" fill="'+G+'"/>'+T(24+(i+0.5)*bw,(128-q*u).toFixed(1),q)});g+=T(24,152,p.lo)+T(W-24,152,p.hi)}
  svg.setAttribute('viewBox','0 0 '+W+' '+y);svg.innerHTML=g}
 if(p){draw();addEventListener('resize',draw)}
@@ -178,7 +178,7 @@ const kid=C.shape!=='box',LK=C.lock||{},nd=C.need||{},G0=()=>C.groups.map(g=>({m
 const sd0=C.groups.map(g=>Math.sqrt(g.d.reduce((s,x)=>s+x*x,0)/(g.d.length-1))),mx=C.groups.map(g=>Math.max(...g.d.map(Math.abs))),vals=i=>C.groups[i].d.map(x=>G[i].m+G[i].s*x);
 const stat=()=>{let all=0,c=0,ssw=0;G.forEach((g,i)=>{const v=vals(i);c+=v.length;all+=g.m*v.length;ssw+=v.reduce((s,x)=>s+(x-g.m)*(x-g.m),0)});const gm=all/c;let ssb=0;G.forEach((g,i)=>{ssb+=C.groups[i].d.length*(g.m-gm)*(g.m-gm)});const d2=c-G.length,msb=ssb/(G.length-1),msw=ssw/d2,F=msw>0?msb/msw:0;return{gm,msb,msw,F,p:Math.pow(1+2*F/d2,-d2/2)}};
 pic.innerHTML='<div class="r bg" style="justify-content:flex-start;gap:8px 28px;margin:0 0 4px"></div><div class="vw"></div><svg style="overflow:visible"></svg>';
-const svg=pic.querySelector('svg');let W=640;const X=v=>24+(v-C.lo)/(C.hi-C.lo)*(W-48),RH=104;
+const svg=pic.querySelector('svg');let W=640;const X=v=>24+(v-C.lo)/(C.hi-C.lo)*(W-48),RH=120;
 function draw(){W=WW();const s=stat(),fe=document.activeElement,fk=fe&&svg.contains(fe)?fe.getAttribute('data-h'):null;let g='';
  pic.querySelector('.bg').innerHTML=big('Signal: gap between '+C.word,f1(s.msb),OR)+big('Noise: spread inside '+C.word,f1(s.msw))+big('F = signal \u00f7 noise',f1(s.F));
  pic.querySelector('.vw').innerHTML=verdict(s.p);
@@ -191,7 +191,7 @@ function draw(){W=WW();const s=stat(),fe=document.activeElement,fk=fe&&svg.conta
   g+='<rect x="'+a.toFixed(1)+'" y="'+(by+24)+'" width="'+(b-a).toFixed(1)+'" height="6" rx="3" fill="'+OR+'" fill-opacity="0.5"/>';
   g+='<g'+(cm&&C.cue[1]==='m'?' class="cue"':'')+'><path d="M'+mxp.toFixed(1)+' '+(by+2)+' l-12 18 h24 z" fill="'+OR+'"'+(LK.slide?'':' data-h="'+i+'-m" tabindex="0" role="slider" aria-label="'+esc(C.groups[i].name)+' mean" aria-valuenow="'+f1(q.m)+'"')+'/></g>';
   if(!LK.stretch)g+='<g'+(cm&&C.cue[1]==='s'?' class="cue"':'')+'><circle cx="'+b.toFixed(1)+'" cy="'+(by+27)+'" r="8" fill="'+OR+'" data-h="'+i+'-s" tabindex="0" role="slider" aria-label="'+esc(C.groups[i].name)+' spread" aria-valuenow="'+f1(q.s*sd0[i])+'"/></g><circle cx="'+a.toFixed(1)+'" cy="'+(by+27)+'" r="8" fill="'+OR+'" data-h="'+i+'-s"/>';
-  g+=TX(W-14,y0+12,'standard deviation '+f1(q.s*sd0[i]),null,'end')});
+  const sv=f1(q.s*sd0[i]),pd=LK.stretch?6:13,lo2=a<50,hi2=b>W-50;g+=TX(lo2?a:a-pd,lo2?by+44:by+31,'\u2212'+sv,OR,lo2?'start':'end')+TX(hi2?b:b+pd,hi2?by+44:by+31,'+'+sv,OR,hi2?'end':'start')+TX(Math.max(70,Math.min(W-70,mxp)),by+44,'standard deviation',OR,null,11)});
  g+='<rect x="8" y="'+(H+6)+'" width="'+(W-16)+'" height="18" rx="5" style="fill:var(--text-secondary)"/>';let sp=100;for(const z of[1,2,5,10,20,25,50,100])if(z/(C.hi-C.lo)*(W-48)>=24){sp=z;break}
  for(let t=C.lo;t<=C.hi;t+=sp)g+=TX(X(t),H+19,t,'var(--surface-2)',null,11);g+=TX(W/2,H+42,C.unit);
  svg.setAttribute('viewBox','0 0 '+W+' '+(H+48));svg.innerHTML=g;if(fk){const e=svg.querySelector('[data-h="'+fk+'"]');if(e)e.focus({preventScroll:true})}}
