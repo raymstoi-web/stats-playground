@@ -1,7 +1,7 @@
 /* Stats playground visuals. Each function draws one card into the element with id "w". */
 (function(){
 const css=t=>{const s=document.createElement('style');s.textContent=t;document.head.appendChild(s)};
-const SP={version:'1.21.1'};
+const SP={version:'1.22.0'};
 css(".ti-hockey::before{content:''!important;display:inline-block;width:1em;height:1em;vertical-align:-0.125em;background-color:currentColor;-webkit-mask:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%202.5L14.5%2018%22%2F%3E%3Cpath%20d%3D%22M14.5%2018c.6.9%201.4%201.5%202.6%201.5h4.4v-2.6h-3.6%22%2F%3E%3Cpath%20d%3D%22M20%202.5L9.5%2018%22%2F%3E%3Cpath%20d%3D%22M9.5%2018c-.6.9-1.4%201.5-2.6%201.5H2.5v-2.6h3.6%22%2F%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%2221.6%22%20rx%3D%222.6%22%20ry%3D%221.1%22%20fill%3D%22%23000%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%202.5L14.5%2018%22%2F%3E%3Cpath%20d%3D%22M14.5%2018c.6.9%201.4%201.5%202.6%201.5h4.4v-2.6h-3.6%22%2F%3E%3Cpath%20d%3D%22M20%202.5L9.5%2018%22%2F%3E%3Cpath%20d%3D%22M9.5%2018c-.6.9-1.4%201.5-2.6%201.5H2.5v-2.6h3.6%22%2F%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%2221.6%22%20rx%3D%222.6%22%20ry%3D%221.1%22%20fill%3D%22%23000%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E\") center/contain no-repeat}");
 SP.beam=function(C){css("#w button{border-color:var(--border-stronger,var(--border-strong))}\n#w{background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:16px;padding:20px 24px}\n#w .r{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between}\n#w .n span{font-size:13px;color:var(--text-secondary)}#w .n b{display:block;font-size:28px;font-weight:500;color:var(--text-primary)}\n#w svg{display:block;width:100%;height:auto;user-select:none}#w [data-i]{cursor:grab;touch-action:none;outline:none}\n#w [data-i]:focus-visible{stroke:var(--text-primary);stroke-width:2}\n#w .fb{background:var(--bg-accent);color:var(--text-accent);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px}#w textarea{display:block;width:100%;min-height:76px;box-sizing:border-box;border-radius:12px;padding:10px 14px;font:inherit;font-size:16px;background:transparent;color:var(--text-primary);border:0.5px solid var(--border-strong)}#w .sd{width:100%;height:44px;border-radius:22px;font-weight:500;background:var(--text-primary);color:var(--surface-2);border:0;margin-top:10px}\n#w .st{display:block;font-size:13px;font-weight:500;color:var(--text-secondary)}#w .do{margin:14px 0 0;color:var(--text-secondary)}#w .do.go{color:var(--text-primary);font-weight:500}#w .do.go .st{color:var(--text-accent)}\n@media (prefers-reduced-motion:no-preference){#w .cue{animation:nd 1.1s ease-in-out infinite}}@keyframes nd{50%{transform:translateX(9px)}}\n#w .on{background:var(--text-accent);border-color:var(--text-accent);color:var(--surface-2);font-weight:500}#w .on::before{content:\"\\2713\\00a0\"}#w .pk button:not(.on){color:var(--text-secondary)}#w .e{font-size:13px;color:var(--text-danger);min-height:20px;margin:6px 0}\n#w .on{background:var(--text-accent)!important;border-color:var(--text-accent)!important;color:var(--surface-2)!important}#w .sd,#w button.go{background:var(--text-primary)!important;color:var(--surface-2)!important;border:0!important}\n@media (prefers-reduced-motion:no-preference){#w .wgs{animation:nd 1.1s ease-in-out infinite}}@keyframes nd{50%{transform:translateX(9px)}}\n");
 const OKK='sp1:ok|'+(C.label||('Round '+C.round+', '+C.part)),okG=()=>{for(const g of[()=>localStorage,()=>sessionStorage])try{if(g().getItem(OKK)==='1')return true}catch(e){}return false},okS=v=>{for(const g of[()=>localStorage,()=>sessionStorage])try{v?g().setItem(OKK,'1'):g().removeItem(OKK)}catch(e){}};if(C.solved)okS(1);
@@ -71,6 +71,11 @@ draw();addEventListener('resize',()=>{fit();draw()});
 const P={right:['#E3F4E6','#1E6B32','\u2713 Correct'],close:['#FFF3C4','#7A5A00','Almost there'],wrong:['#FCE4E8','#9B1C31','Not yet']};
 if(P[C.verdict])pt(VK,C.verdict);
 const fb=w.querySelector('.fb');if(fb&&P[C.verdict]){const c=P[C.verdict];fb.style.setProperty('background',c[0],'important');fb.style.setProperty('color',c[1],'important');const s=fb.querySelector('span');if(s){s.style.color=c[1];s.textContent=s.textContent.replace(/:?\s*$/,'')+': '+c[2].replace('\u2713 ','').toLowerCase()}else fb.insertAdjacentHTML('afterbegin','<span style="display:block;font-size:13px;font-weight:500">'+c[2]+'</span>')}
+if(fb){const ex=w.querySelector('.ex'),fbt=w.querySelector('.ft'),a=gt(AK),c=P[C.verdict],rc=document.createElement('div');rc.className='rcp';rc.style.cssText='margin:18px 0 10px';
+if(a)rc.innerHTML='<div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px">Your answer</div><div style="padding:10px 14px;border-radius:10px;font-size:16px;line-height:1.45;color:var(--text-primary);border:2px solid '+(c?c[1]:'var(--border-strong)')+';background:'+(c?c[0]:'transparent')+'">'+a.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>';
+if(ex&&fbt){const at=(typeof E!=='undefined'&&E)?fbt:ex;at.parentNode.insertBefore(rc,at);rc.appendChild(fb);fb.style.marginTop='8px';
+if(c){const tp=document.createElement('p');tp.style.cssText='margin:0 0 10px;font-size:14px;font-weight:500;color:'+c[1];tp.textContent=c[2]+'. Your answer and the feedback are below the picture \u2193';w.insertBefore(tp,w.firstChild)}}
+else if(a)fb.parentNode.insertBefore(rc,fb)}
 const ta=w.querySelector('textarea');if(!ta)return;
 w.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button.go,button.sd');if(b&&ta.value.trim())pt(AK,ta.value.trim())},true);
 const pl=document.createElement('div');pl.className='vpl';pl.setAttribute('role','status');pl.style.cssText='display:none;font-size:13px;font-weight:500;margin:0 0 6px';ta.parentNode.insertBefore(pl,ta);
@@ -125,6 +130,11 @@ draw();addEventListener('resize',draw);
 const P={right:['#E3F4E6','#1E6B32','\u2713 Correct'],close:['#FFF3C4','#7A5A00','Almost there'],wrong:['#FCE4E8','#9B1C31','Not yet']};
 if(P[C.verdict])pt(VK,C.verdict);
 const fb=w.querySelector('.fb');if(fb&&P[C.verdict]){const c=P[C.verdict];fb.style.setProperty('background',c[0],'important');fb.style.setProperty('color',c[1],'important');const s=fb.querySelector('span');if(s){s.style.color=c[1];s.textContent=s.textContent.replace(/:?\s*$/,'')+': '+c[2].replace('\u2713 ','').toLowerCase()}else fb.insertAdjacentHTML('afterbegin','<span style="display:block;font-size:13px;font-weight:500">'+c[2]+'</span>')}
+if(fb){const ex=w.querySelector('.ex'),fbt=w.querySelector('.ft'),a=gt(AK),c=P[C.verdict],rc=document.createElement('div');rc.className='rcp';rc.style.cssText='margin:18px 0 10px';
+if(a)rc.innerHTML='<div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px">Your answer</div><div style="padding:10px 14px;border-radius:10px;font-size:16px;line-height:1.45;color:var(--text-primary);border:2px solid '+(c?c[1]:'var(--border-strong)')+';background:'+(c?c[0]:'transparent')+'">'+a.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>';
+if(ex&&fbt){const at=(typeof E!=='undefined'&&E)?fbt:ex;at.parentNode.insertBefore(rc,at);rc.appendChild(fb);fb.style.marginTop='8px';
+if(c){const tp=document.createElement('p');tp.style.cssText='margin:0 0 10px;font-size:14px;font-weight:500;color:'+c[1];tp.textContent=c[2]+'. Your answer and the feedback are below the picture \u2193';w.insertBefore(tp,w.firstChild)}}
+else if(a)fb.parentNode.insertBefore(rc,fb)}
 const ta=w.querySelector('textarea');if(!ta)return;
 w.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button.go,button.sd');if(b&&ta.value.trim())pt(AK,ta.value.trim())},true);
 const pl=document.createElement('div');pl.className='vpl';pl.setAttribute('role','status');pl.style.cssText='display:none;font-size:13px;font-weight:500;margin:0 0 6px';ta.parentNode.insertBefore(pl,ta);
@@ -165,6 +175,11 @@ w.querySelector('.go').onclick=e=>{const t=w.querySelector('textarea').value.tri
 const P={right:['#E3F4E6','#1E6B32','\u2713 Correct'],close:['#FFF3C4','#7A5A00','Almost there'],wrong:['#FCE4E8','#9B1C31','Not yet']};
 if(P[C.verdict])pt(VK,C.verdict);
 const fb=w.querySelector('.fb');if(fb&&P[C.verdict]){const c=P[C.verdict];fb.style.setProperty('background',c[0],'important');fb.style.setProperty('color',c[1],'important');const s=fb.querySelector('span');if(s){s.style.color=c[1];s.textContent=s.textContent.replace(/:?\s*$/,'')+': '+c[2].replace('\u2713 ','').toLowerCase()}else fb.insertAdjacentHTML('afterbegin','<span style="display:block;font-size:13px;font-weight:500">'+c[2]+'</span>')}
+if(fb){const ex=w.querySelector('.ex'),fbt=w.querySelector('.ft'),a=gt(AK),c=P[C.verdict],rc=document.createElement('div');rc.className='rcp';rc.style.cssText='margin:18px 0 10px';
+if(a)rc.innerHTML='<div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px">Your answer</div><div style="padding:10px 14px;border-radius:10px;font-size:16px;line-height:1.45;color:var(--text-primary);border:2px solid '+(c?c[1]:'var(--border-strong)')+';background:'+(c?c[0]:'transparent')+'">'+a.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>';
+if(ex&&fbt){const at=(typeof E!=='undefined'&&E)?fbt:ex;at.parentNode.insertBefore(rc,at);rc.appendChild(fb);fb.style.marginTop='8px';
+if(c){const tp=document.createElement('p');tp.style.cssText='margin:0 0 10px;font-size:14px;font-weight:500;color:'+c[1];tp.textContent=c[2]+'. Your answer and the feedback are below the picture \u2193';w.insertBefore(tp,w.firstChild)}}
+else if(a)fb.parentNode.insertBefore(rc,fb)}
 const ta=w.querySelector('textarea');if(!ta)return;
 w.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button.go,button.sd');if(b&&ta.value.trim())pt(AK,ta.value.trim())},true);
 const pl=document.createElement('div');pl.className='vpl';pl.setAttribute('role','status');pl.style.cssText='display:none;font-size:13px;font-weight:500;margin:0 0 6px';ta.parentNode.insertBefore(pl,ta);
@@ -180,7 +195,7 @@ const NS=[10,20,40,80,160,320,640];let p=Math.round((rec&&rec.p!==undefined?rec.
 const PCS=[['2 \u00d7',PU,'How sure you want to be. The part under the square root sign is the standard deviation of a sample percent: how far one sample usually lands. Going 2 of those each way catches the true percent about 95 times in 100. That is Round 3: most of your ranges caught the dashed line.'],
 ['\u221a',GN,'Why the payoff shrinks. Because of the square root, 4 times the people only cuts the range in half, and 16 times cuts it to a quarter. Watch the three gray bars at the bottom: each one asks 4 times as many people as the one above it.'],
 ['p \u00d7 (1 \u2212 p)',BL,'How mixed the crowd is. p is the share who say yes, as a decimal (60% is 0.6). This piece is biggest when the crowd splits 50/50 and shrinks to zero when everyone agrees. Slide the percent toward 0% or 100% and watch the range shrink: if every child wanted a slide, every sample would say 100%.'],
-['\u00f7 n',O,'How many you asked. n is the sample size. Dividing by a bigger n makes the range narrower, because in a bigger sample one unusual pick matters less. That is Round 2: samples of 40 bunched closer than samples of 10.']];
+['/ n',O,'How many you asked. n is the sample size. Dividing by a bigger n makes the range narrower, because in a bigger sample one unusual pick matters less. That is Round 2: samples of 40 bunched closer than samples of 10.']];
 const chip=i=>'<span class="pc'+(sel===i?' pk2':'')+'" data-c="'+i+'" role="button" tabindex="0" style="color:'+PCS[i][1]+'">'+PCS[i][0]+'</span>';
 w.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><span><span style="display:block;font-size:13px;color:var(--text-secondary)">'+esc(C.label)+'</span><span style="font-size:18px;font-weight:500">'+esc(C.title)+'</span></span><span role="img" aria-label="'+C.done+' of 3 rounds finished" style="font-size:22px;text-align:right">'+(C.score===undefined?'':'<span style="display:block;text-align:right;font-size:13px;line-height:1.3;font-weight:500;color:var(--text-primary);white-space:nowrap">'+(+C.score)+' / '+(C.max||25)+' points</span>')+[0,1,2].map(i=>'<i class="ti '+C.icon+'" aria-hidden="true" style="margin-left:6px;color:'+(i<C.done?O:'var(--border-strong)')+'"></i>').join('')+'</span></div>'+(C.fb?'<p class="fb">'+esc(C.fb)+'</p>':'')
  +'<p style="margin:12px 0 0;font-size:15px;color:var(--text-secondary)">The likely range is the sample percent plus or minus this. Start inside and tap each piece to see what it does.</p>'
@@ -202,7 +217,7 @@ function draw(){const W=Math.max(260,Math.min(640,svg.clientWidth||640)),X=v=>16
  g+=T(16,y,'Four times the people, half the range','var(--text-primary)','start',14,1);y+=10;
  [10,40,160].forEach(m=>{const hh=half(q,m)*100,a=Math.max(0,p-hh),b=Math.min(100,p+hh);y+=26;g+=T(16,y+4,m+' asked','var(--text-secondary)','start',12)+'<rect x="'+X(a).toFixed(1)+'" y="'+(y-5)+'" width="'+Math.max(3,X(b)-X(a)).toFixed(1)+'" height="9" rx="4.5" fill="'+(m===n?O:GR)+'" fill-opacity="'+(m===n?0.7:0.45)+'"/>'+T(Math.min(W-8,X(b)+6),y+4,'\u00b1'+Math.round(hh),m===n?O:GR,'start',12)});
  svg.setAttribute('viewBox','0 0 '+W+' '+(y+14));svg.innerHTML=g;
- const a=q*(1-q),b=a/n,c=Math.sqrt(b);w.querySelector('.tape').innerHTML='Step by step: <span style="color:'+BL+'">'+q.toFixed(2)+' \u00d7 '+(1-q).toFixed(2)+' = '+(+a.toFixed(4))+'</span>, <span style="color:'+O+'">\u00f7 '+n+' = '+(+b.toFixed(5))+'</span>, <span style="color:'+GN+'">\u221a = '+c.toFixed(3)+'</span>, <span style="color:'+PU+'">\u00d7 2 = '+(2*c).toFixed(3)+'</span>, about '+Math.round(200*c)+' points each way.'}
+ const a=q*(1-q),b=a/n,c=Math.sqrt(b);w.querySelector('.tape').innerHTML='Step by step: <span style="color:'+BL+'">'+q.toFixed(2)+' \u00d7 '+(1-q).toFixed(2)+' = '+(+a.toFixed(4))+'</span>, <span style="color:'+O+'">/ '+n+' = '+(+b.toFixed(5))+'</span>, <span style="color:'+GN+'">\u221a = '+c.toFixed(3)+'</span>, <span style="color:'+PU+'">\u00d7 2 = '+(2*c).toFixed(3)+'</span>, about '+Math.round(200*c)+' points each way.'}
 function pickc(i){sel=i;mem({sel:i});w.querySelectorAll('.pc').forEach(e=>e.classList.toggle('pk2',+e.dataset.c===i));const c=PCS[i],sw=w.querySelector('.sw');sw.textContent=c[0];sw.style.cssText='color:'+c[1]+';border:1.5px solid '+c[1];w.querySelector('.xt').textContent=c[2]}
 w.querySelectorAll('[data-c]').forEach(e=>{e.onclick=()=>pickc(+e.dataset.c);e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();pickc(+e.dataset.c)}}});
 mp.oninput=()=>{p=+mp.value;mem({p:p/100});draw()};mn.oninput=()=>{ni=+mn.value;mem({ni});draw()};
@@ -225,7 +240,7 @@ const untag=t=>{t=String(t).trim();const k=t.slice(0,2),r=t.slice(2).trim().spli
 const CS=typeof C.state==='string'?untag(C.state):C.state;
 const S=(E?CS||(RC&&RC.s):(RC&&RC.s)||CS)||null;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),f1=x=>String(+(+x).toFixed(1)),pc=x=>Math.round(x*100)+'%';
-const luck=p=>p<0.001?'less than 0.1%':(p>=0.045&&p<0.055)?(p*100).toFixed(2)+'%':p<0.1?f1(p*100)+'%':Math.round(p*100)+'%',verdict=p=>'<p class="vd"><b>'+(p<0.05?'Hard to explain by luck.':'Could easily be luck.')+'</b> '+(p>0.995?'A result like this would turn up by luck alone almost every time.':'A result like this would turn up by luck alone '+luck(p)+' of the time.')+'</p>';
+const luck=p=>p<0.001?'less than 0.1%':(p>=0.045&&p<0.055)?(p*100).toFixed(2)+'%':p<0.1?f1(p*100)+'%':Math.round(p*100)+'%',verdict=p=>'<p class="vd"><b>'+(p<0.05?'Hard to explain by luck.':'Could easily be luck.')+'</b> "Luck alone" is how often luck by itself would give a result like this.</p>',bigLuck=p=>big('Luck alone',p>0.995?'over 99%':luck(p),p<0.05?'#1E6B32':null);
 const big=(l,v,c)=>'<div class="n"><span>'+esc(l)+'</span><b'+(c?' style="color:'+c+'"':'')+'>'+esc(v)+'</b></div>';
 const TX=(x,y,s,c,a,z)=>'<text x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'" text-anchor="'+(a||'middle')+'" font-size="'+(z||12)+'" style="fill:'+(c||'var(--text-secondary)')+'">'+esc(s)+'</text>';
 let pick=Q?-1:(RC&&RC.p!==undefined?RC.p:null),acted=!!S&&(Q||pick!==null),K;const keep=()=>mem({p:pick,s:acted&&K?K.state():undefined,x:w.querySelector('textarea').value});
@@ -254,6 +269,11 @@ if(E){pic.style.pointerEvents='none';pic.addEventListener('keydown',e=>{e.stopPr
 const P={right:['#E3F4E6','#1E6B32','\u2713 Correct'],close:['#FFF3C4','#7A5A00','Almost there'],wrong:['#FCE4E8','#9B1C31','Not yet']};
 if(P[C.verdict])pt(VK,C.verdict);
 const fb=w.querySelector('.fb');if(fb&&P[C.verdict]){const c=P[C.verdict];fb.style.setProperty('background',c[0],'important');fb.style.setProperty('color',c[1],'important');const s=fb.querySelector('span');if(s){s.style.color=c[1];s.textContent=s.textContent.replace(/:?\s*$/,'')+': '+c[2].replace('\u2713 ','').toLowerCase()}else fb.insertAdjacentHTML('afterbegin','<span style="display:block;font-size:13px;font-weight:500">'+c[2]+'</span>')}
+if(fb){const ex=w.querySelector('.ex'),fbt=w.querySelector('.ft'),a=gt(AK),c=P[C.verdict],rc=document.createElement('div');rc.className='rcp';rc.style.cssText='margin:18px 0 10px';
+if(a)rc.innerHTML='<div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px">Your answer</div><div style="padding:10px 14px;border-radius:10px;font-size:16px;line-height:1.45;color:var(--text-primary);border:2px solid '+(c?c[1]:'var(--border-strong)')+';background:'+(c?c[0]:'transparent')+'">'+a.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>';
+if(ex&&fbt){const at=(typeof E!=='undefined'&&E)?fbt:ex;at.parentNode.insertBefore(rc,at);rc.appendChild(fb);fb.style.marginTop='8px';
+if(c){const tp=document.createElement('p');tp.style.cssText='margin:0 0 10px;font-size:14px;font-weight:500;color:'+c[1];tp.textContent=c[2]+'. Your answer and the feedback are below the picture \u2193';w.insertBefore(tp,w.firstChild)}}
+else if(a)fb.parentNode.insertBefore(rc,fb)}
 const ta=w.querySelector('textarea');if(!ta)return;
 w.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button.go,button.sd');if(b&&ta.value.trim())pt(AK,ta.value.trim())},true);
 const pl=document.createElement('div');pl.className='vpl';pl.setAttribute('role','status');pl.style.cssText='display:none;font-size:13px;font-weight:500;margin:0 0 6px';ta.parentNode.insertBefore(pl,ta);
@@ -318,7 +338,7 @@ const untag=t=>{t=String(t).trim();const k=t.slice(0,2),r=t.slice(2).trim().spli
 const CS=typeof C.state==='string'?untag(C.state):C.state;
 const S=(E?CS||(RC&&RC.s):(RC&&RC.s)||CS)||null;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),f1=x=>String(+(+x).toFixed(1)),pc=x=>Math.round(x*100)+'%';
-const luck=p=>p<0.001?'less than 0.1%':(p>=0.045&&p<0.055)?(p*100).toFixed(2)+'%':p<0.1?f1(p*100)+'%':Math.round(p*100)+'%',verdict=p=>'<p class="vd"><b>'+(p<0.05?'Hard to explain by luck.':'Could easily be luck.')+'</b> '+(p>0.995?'A result like this would turn up by luck alone almost every time.':'A result like this would turn up by luck alone '+luck(p)+' of the time.')+'</p>';
+const luck=p=>p<0.001?'less than 0.1%':(p>=0.045&&p<0.055)?(p*100).toFixed(2)+'%':p<0.1?f1(p*100)+'%':Math.round(p*100)+'%',verdict=p=>'<p class="vd"><b>'+(p<0.05?'Hard to explain by luck.':'Could easily be luck.')+'</b> "Luck alone" is how often luck by itself would give a result like this.</p>',bigLuck=p=>big('Luck alone',p>0.995?'over 99%':luck(p),p<0.05?'#1E6B32':null);
 const big=(l,v,c)=>'<div class="n"><span>'+esc(l)+'</span><b'+(c?' style="color:'+c+'"':'')+'>'+esc(v)+'</b></div>';
 const TX=(x,y,s,c,a,z)=>'<text x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'" text-anchor="'+(a||'middle')+'" font-size="'+(z||12)+'" style="fill:'+(c||'var(--text-secondary)')+'">'+esc(s)+'</text>';
 let pick=Q?-1:(RC&&RC.p!==undefined?RC.p:null),acted=!!S&&(Q||pick!==null),K;const keep=()=>mem({p:pick,s:acted&&K?K.state():undefined,x:w.querySelector('textarea').value});
@@ -347,6 +367,11 @@ if(E){pic.style.pointerEvents='none';pic.addEventListener('keydown',e=>{e.stopPr
 const P={right:['#E3F4E6','#1E6B32','\u2713 Correct'],close:['#FFF3C4','#7A5A00','Almost there'],wrong:['#FCE4E8','#9B1C31','Not yet']};
 if(P[C.verdict])pt(VK,C.verdict);
 const fb=w.querySelector('.fb');if(fb&&P[C.verdict]){const c=P[C.verdict];fb.style.setProperty('background',c[0],'important');fb.style.setProperty('color',c[1],'important');const s=fb.querySelector('span');if(s){s.style.color=c[1];s.textContent=s.textContent.replace(/:?\s*$/,'')+': '+c[2].replace('\u2713 ','').toLowerCase()}else fb.insertAdjacentHTML('afterbegin','<span style="display:block;font-size:13px;font-weight:500">'+c[2]+'</span>')}
+if(fb){const ex=w.querySelector('.ex'),fbt=w.querySelector('.ft'),a=gt(AK),c=P[C.verdict],rc=document.createElement('div');rc.className='rcp';rc.style.cssText='margin:18px 0 10px';
+if(a)rc.innerHTML='<div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px">Your answer</div><div style="padding:10px 14px;border-radius:10px;font-size:16px;line-height:1.45;color:var(--text-primary);border:2px solid '+(c?c[1]:'var(--border-strong)')+';background:'+(c?c[0]:'transparent')+'">'+a.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>';
+if(ex&&fbt){const at=(typeof E!=='undefined'&&E)?fbt:ex;at.parentNode.insertBefore(rc,at);rc.appendChild(fb);fb.style.marginTop='8px';
+if(c){const tp=document.createElement('p');tp.style.cssText='margin:0 0 10px;font-size:14px;font-weight:500;color:'+c[1];tp.textContent=c[2]+'. Your answer and the feedback are below the picture \u2193';w.insertBefore(tp,w.firstChild)}}
+else if(a)fb.parentNode.insertBefore(rc,fb)}
 const ta=w.querySelector('textarea');if(!ta)return;
 w.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button.go,button.sd');if(b&&ta.value.trim())pt(AK,ta.value.trim())},true);
 const pl=document.createElement('div');pl.className='vpl';pl.setAttribute('role','status');pl.style.cssText='display:none;font-size:13px;font-weight:500;margin:0 0 6px';ta.parentNode.insertBefore(pl,ta);
@@ -361,7 +386,7 @@ const stat=()=>{let all=0,c=0,ssw=0;G.forEach((g,i)=>{const v=vals(i);c+=v.lengt
 pic.innerHTML='<div class="r bg" style="justify-content:flex-start;gap:8px 28px;margin:0 0 4px"></div><div class="vw"></div><svg style="overflow:visible"></svg>';
 const svg=pic.querySelector('svg');let W=640;const X=v=>24+(v-C.lo)/(C.hi-C.lo)*(W-48),RH=120;
 function draw(){W=WW();const s=stat(),fe=document.activeElement,fk=fe&&svg.contains(fe)?fe.getAttribute('data-h'):null;let g='';
- pic.querySelector('.bg').innerHTML=big('Signal: gap between '+C.word,f1(s.msb),OR)+big('Noise: spread inside '+C.word,f1(s.msw))+big('F = signal \u00f7 noise',f1(s.F));
+ pic.querySelector('.bg').innerHTML=big('Signal: gap between '+C.word,f1(s.msb),OR)+big('Noise: spread inside '+C.word,f1(s.msw))+big('F = signal / noise',f1(s.F))+bigLuck(s.p);
  pic.querySelector('.vw').innerHTML=verdict(s.p);
  const H=G.length*RH,gx=X(s.gm);g+='<line x1="'+gx.toFixed(1)+'" x2="'+gx.toFixed(1)+'" y1="16" y2="'+(H+2)+'" style="stroke:var(--text-secondary)" stroke-width="1" stroke-dasharray="4 3"/>'+TX(Math.max(60,Math.min(W-60,gx)),10,'Overall mean '+f1(s.gm));
  G.forEach((q,i)=>{const y0=i*RH+14,by=y0+58,v=vals(i).sort((a,b)=>a-b),l=[];
@@ -403,7 +428,7 @@ const untag=t=>{t=String(t).trim();const k=t.slice(0,2),r=t.slice(2).trim().spli
 const CS=typeof C.state==='string'?untag(C.state):C.state;
 const S=(E?CS||(RC&&RC.s):(RC&&RC.s)||CS)||null;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),f1=x=>String(+(+x).toFixed(1)),pc=x=>Math.round(x*100)+'%';
-const luck=p=>p<0.001?'less than 0.1%':(p>=0.045&&p<0.055)?(p*100).toFixed(2)+'%':p<0.1?f1(p*100)+'%':Math.round(p*100)+'%',verdict=p=>'<p class="vd"><b>'+(p<0.05?'Hard to explain by luck.':'Could easily be luck.')+'</b> '+(p>0.995?'A result like this would turn up by luck alone almost every time.':'A result like this would turn up by luck alone '+luck(p)+' of the time.')+'</p>';
+const luck=p=>p<0.001?'less than 0.1%':(p>=0.045&&p<0.055)?(p*100).toFixed(2)+'%':p<0.1?f1(p*100)+'%':Math.round(p*100)+'%',verdict=p=>'<p class="vd"><b>'+(p<0.05?'Hard to explain by luck.':'Could easily be luck.')+'</b> "Luck alone" is how often luck by itself would give a result like this.</p>',bigLuck=p=>big('Luck alone',p>0.995?'over 99%':luck(p),p<0.05?'#1E6B32':null);
 const big=(l,v,c)=>'<div class="n"><span>'+esc(l)+'</span><b'+(c?' style="color:'+c+'"':'')+'>'+esc(v)+'</b></div>';
 const TX=(x,y,s,c,a,z)=>'<text x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'" text-anchor="'+(a||'middle')+'" font-size="'+(z||12)+'" style="fill:'+(c||'var(--text-secondary)')+'">'+esc(s)+'</text>';
 let pick=Q?-1:(RC&&RC.p!==undefined?RC.p:null),acted=!!S&&(Q||pick!==null),K;const keep=()=>mem({p:pick,s:acted&&K?K.state():undefined,x:w.querySelector('textarea').value});
@@ -432,6 +457,11 @@ if(E){pic.style.pointerEvents='none';pic.addEventListener('keydown',e=>{e.stopPr
 const P={right:['#E3F4E6','#1E6B32','\u2713 Correct'],close:['#FFF3C4','#7A5A00','Almost there'],wrong:['#FCE4E8','#9B1C31','Not yet']};
 if(P[C.verdict])pt(VK,C.verdict);
 const fb=w.querySelector('.fb');if(fb&&P[C.verdict]){const c=P[C.verdict];fb.style.setProperty('background',c[0],'important');fb.style.setProperty('color',c[1],'important');const s=fb.querySelector('span');if(s){s.style.color=c[1];s.textContent=s.textContent.replace(/:?\s*$/,'')+': '+c[2].replace('\u2713 ','').toLowerCase()}else fb.insertAdjacentHTML('afterbegin','<span style="display:block;font-size:13px;font-weight:500">'+c[2]+'</span>')}
+if(fb){const ex=w.querySelector('.ex'),fbt=w.querySelector('.ft'),a=gt(AK),c=P[C.verdict],rc=document.createElement('div');rc.className='rcp';rc.style.cssText='margin:18px 0 10px';
+if(a)rc.innerHTML='<div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px">Your answer</div><div style="padding:10px 14px;border-radius:10px;font-size:16px;line-height:1.45;color:var(--text-primary);border:2px solid '+(c?c[1]:'var(--border-strong)')+';background:'+(c?c[0]:'transparent')+'">'+a.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>';
+if(ex&&fbt){const at=(typeof E!=='undefined'&&E)?fbt:ex;at.parentNode.insertBefore(rc,at);rc.appendChild(fb);fb.style.marginTop='8px';
+if(c){const tp=document.createElement('p');tp.style.cssText='margin:0 0 10px;font-size:14px;font-weight:500;color:'+c[1];tp.textContent=c[2]+'. Your answer and the feedback are below the picture \u2193';w.insertBefore(tp,w.firstChild)}}
+else if(a)fb.parentNode.insertBefore(rc,fb)}
 const ta=w.querySelector('textarea');if(!ta)return;
 w.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button.go,button.sd');if(b&&ta.value.trim())pt(AK,ta.value.trim())},true);
 const pl=document.createElement('div');pl.className='vpl';pl.setAttribute('role','status');pl.style.cssText='display:none;font-size:13px;font-weight:500;margin:0 0 6px';ta.parentNode.insertBefore(pl,ta);
@@ -448,7 +478,7 @@ const stat=()=>{const T=cols.reduce((s,c)=>s+c.n,0),Y=cols.reduce((s,c)=>s+c.yes
 pic.innerHTML='<div class="r bg" style="justify-content:flex-start;gap:8px 28px;margin:0 0 4px"></div><div class="vw"></div>'+(SL?'<label class="sm" style="display:block;margin:0 0 6px"><span class="nl"></span><input type="range" class="ns" min="'+SL.min+'" max="'+SL.max+'" step="'+SL.step+'" value="'+N+'" aria-label="Number of '+esc(C.who)+'"></label>':'')+'<svg style="overflow:visible"></svg><div class="tb"></div>';
 const svg=pic.querySelector('svg');let W=640,geo=[];
 function draw(){W=WW();const s=stat(),fe=document.activeElement,fk=fe&&svg.contains(fe)?fe.getAttribute('data-h'):null;let g='';
- pic.querySelector('.bg').innerHTML=cols.map((c,i)=>big(C.cols[i].name+': '+C.yes,c.yes+' blue / '+c.n+' = '+pc(c.yes/c.n),BL)).join('')+(SH.chi?big('Chi-square',f1(s.chi)):'');
+ pic.querySelector('.bg').innerHTML=cols.map((c,i)=>big(C.cols[i].name+': '+C.yes,c.yes+' blue / '+c.n+' = '+pc(c.yes/c.n),BL)).join('')+(SH.chi?big('Chi-square',f1(s.chi))+bigLuck(s.p):'');
  pic.querySelector('.vw').innerHTML=SH.chi?verdict(s.p):'';
  if(SL)pic.querySelector('.nl').textContent='Number of '+C.who+': '+N;
  const gap=10,x0=24,tw=W-48-gap*(cols.length-1),tot=SL?1:s.T;let x=x0;geo=[];
@@ -488,7 +518,7 @@ const untag=t=>{t=String(t).trim();const k=t.slice(0,2),r=t.slice(2).trim().spli
 const CS=typeof C.state==='string'?untag(C.state):C.state;
 const S=(E?CS||(RC&&RC.s):(RC&&RC.s)||CS)||null;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),f1=x=>String(+(+x).toFixed(1)),pc=x=>Math.round(x*100)+'%';
-const luck=p=>p<0.001?'less than 0.1%':(p>=0.045&&p<0.055)?(p*100).toFixed(2)+'%':p<0.1?f1(p*100)+'%':Math.round(p*100)+'%',verdict=p=>'<p class="vd"><b>'+(p<0.05?'Hard to explain by luck.':'Could easily be luck.')+'</b> '+(p>0.995?'A result like this would turn up by luck alone almost every time.':'A result like this would turn up by luck alone '+luck(p)+' of the time.')+'</p>';
+const luck=p=>p<0.001?'less than 0.1%':(p>=0.045&&p<0.055)?(p*100).toFixed(2)+'%':p<0.1?f1(p*100)+'%':Math.round(p*100)+'%',verdict=p=>'<p class="vd"><b>'+(p<0.05?'Hard to explain by luck.':'Could easily be luck.')+'</b> "Luck alone" is how often luck by itself would give a result like this.</p>',bigLuck=p=>big('Luck alone',p>0.995?'over 99%':luck(p),p<0.05?'#1E6B32':null);
 const big=(l,v,c)=>'<div class="n"><span>'+esc(l)+'</span><b'+(c?' style="color:'+c+'"':'')+'>'+esc(v)+'</b></div>';
 const TX=(x,y,s,c,a,z)=>'<text x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'" text-anchor="'+(a||'middle')+'" font-size="'+(z||12)+'" style="fill:'+(c||'var(--text-secondary)')+'">'+esc(s)+'</text>';
 let pick=Q?-1:(RC&&RC.p!==undefined?RC.p:null),acted=!!S&&(Q||pick!==null),K;const keep=()=>mem({p:pick,s:acted&&K?K.state():undefined,x:w.querySelector('textarea').value});
@@ -517,6 +547,11 @@ if(E){pic.style.pointerEvents='none';pic.addEventListener('keydown',e=>{e.stopPr
 const P={right:['#E3F4E6','#1E6B32','\u2713 Correct'],close:['#FFF3C4','#7A5A00','Almost there'],wrong:['#FCE4E8','#9B1C31','Not yet']};
 if(P[C.verdict])pt(VK,C.verdict);
 const fb=w.querySelector('.fb');if(fb&&P[C.verdict]){const c=P[C.verdict];fb.style.setProperty('background',c[0],'important');fb.style.setProperty('color',c[1],'important');const s=fb.querySelector('span');if(s){s.style.color=c[1];s.textContent=s.textContent.replace(/:?\s*$/,'')+': '+c[2].replace('\u2713 ','').toLowerCase()}else fb.insertAdjacentHTML('afterbegin','<span style="display:block;font-size:13px;font-weight:500">'+c[2]+'</span>')}
+if(fb){const ex=w.querySelector('.ex'),fbt=w.querySelector('.ft'),a=gt(AK),c=P[C.verdict],rc=document.createElement('div');rc.className='rcp';rc.style.cssText='margin:18px 0 10px';
+if(a)rc.innerHTML='<div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px">Your answer</div><div style="padding:10px 14px;border-radius:10px;font-size:16px;line-height:1.45;color:var(--text-primary);border:2px solid '+(c?c[1]:'var(--border-strong)')+';background:'+(c?c[0]:'transparent')+'">'+a.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>';
+if(ex&&fbt){const at=(typeof E!=='undefined'&&E)?fbt:ex;at.parentNode.insertBefore(rc,at);rc.appendChild(fb);fb.style.marginTop='8px';
+if(c){const tp=document.createElement('p');tp.style.cssText='margin:0 0 10px;font-size:14px;font-weight:500;color:'+c[1];tp.textContent=c[2]+'. Your answer and the feedback are below the picture \u2193';w.insertBefore(tp,w.firstChild)}}
+else if(a)fb.parentNode.insertBefore(rc,fb)}
 const ta=w.querySelector('textarea');if(!ta)return;
 w.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button.go,button.sd');if(b&&ta.value.trim())pt(AK,ta.value.trim())},true);
 const pl=document.createElement('div');pl.className='vpl';pl.setAttribute('role','status');pl.style.cssText='display:none;font-size:13px;font-weight:500;margin:0 0 6px';ta.parentNode.insertBefore(pl,ta);
